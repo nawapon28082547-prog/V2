@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="th">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="apple-mobile-web-app-title" content="Live Subtitle">
+<link rel="manifest" href="manifest.webmanifest"><link rel="stylesheet" href="style.css"><title>Live Subtitle</title>
+</head>
+<body>
+<header><div class="brand"><span class="logo">文</span><div><b>Live Subtitle</b><small>แปลซับบนภาพหนัง</small></div></div><span class="pill">iPhone Web App</span></header>
+<main>
+<section class="intro"><p class="eyebrow">WATCH · READ · TRANSLATE</p><h1>ดูหนังพร้อม<br><em>ซับภาษาไทย</em></h1><p>ใส่ลิงก์เว็บหรือคลิปที่ต้องการ แล้วเปิดในพื้นที่รับชมด้านล่าง</p></section>
+<section class="viewer-card">
+ <label for="videoUrl">URL เว็บไซต์หรือคลิป</label>
+ <div class="urlrow"><input id="videoUrl" type="url" inputmode="url" value="https://huangguoai.com/video/2833/?__view=mobile" placeholder="https://example.com/video"><button id="loadBtn">เปิด</button></div>
+ <div class="viewer" id="viewer">
+  <div class="empty" id="empty"><span>▶</span><b>พื้นที่รับชมวิดีโอ</b><small>ใส่ URL แล้วกดเปิด</small></div>
+  <iframe id="player" title="Video website" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen referrerpolicy="no-referrer" hidden></iframe>
+  <div class="subtitle-overlay" id="subtitleOverlay">ซับภาษาไทยจะแสดงตรงนี้</div>
+ </div>
+ <p id="siteStatus" class="hint">หากเว็บปฏิเสธการฝังวิดีโอ ให้เปิดเว็บในแท็บใหม่ แล้วนำภาพหน้าจอซับมาอ่านในส่วน OCR</p>
+ <button id="openExternal" class="secondary">เปิดเว็บไซต์ในแท็บใหม่ ↗</button>
+</section>
+<section class="panel"><div class="head"><span class="num">01</span><h2>อ่านข้อความซับจากภาพ</h2></div>
+ <p class="hint">หากวิดีโอเล่นในหน้าเว็บที่ไม่อนุญาตให้ฝัง ให้จับภาพหน้าจอที่เห็นซับแล้วเลือกภาพที่นี่</p>
+ <label class="upload" for="imageInput"><b>＋ เลือกภาพหน้าจอที่มีซับ</b><small>JPG · PNG · WEBP</small></label><input id="imageInput" type="file" accept="image/*" hidden>
+ <img id="preview" class="preview" hidden alt="ตัวอย่างภาพซับ">
+ <label for="language">ภาษาต้นฉบับ</label><select id="language"><option value="chi_sim">จีนตัวย่อ</option><option value="chi_tra">จีนตัวเต็ม</option><option value="jpn">ญี่ปุ่น</option><option value="kor">เกาหลี</option><option value="eng">อังกฤษ</option></select>
+ <button id="ocrBtn" disabled>อ่านข้อความจากภาพ</button><div id="status" class="hint">ยังไม่ได้เลือกรูปภาพ</div>
+ <textarea id="sourceText" rows="3" placeholder="ข้อความซับต้นฉบับจะแสดงตรงนี้ หรือพิมพ์เองได้"></textarea>
+ <button id="translateBtn" disabled>แปลเป็นภาษาไทยและแสดงบนภาพ</button>
+</section>
+<section class="panel"><div class="head"><span class="num">02</span><h2>ปรับซับภาษาไทย</h2></div>
+ <label for="subtitleText">ข้อความที่แสดงบนวิดีโอ</label><textarea id="subtitleText" rows="2" placeholder="คำแปลภาษาไทย"></textarea>
+ <div class="settings"><label>ขนาดซับ<select id="fontSize"><option value="16">เล็ก</option><option value="20" selected>กลาง</option><option value="24">ใหญ่</option><option value="28">ใหญ่มาก</option></select></label><label class="toggle"><input type="checkbox" id="showSubtitle" checked> แสดงซับบนภาพ</label></div>
+</section>
+<section class="warning"><b>ข้อจำกัดสำคัญของ iPhone</b><p>เว็บแอปไม่สามารถอ่านเฟรมวิดีโอจากอีกแท็บหรือ iframe ข้ามโดเมนได้เอง และบางเว็บป้องกันการฝังวิดีโอไว้ในแอปนี้ รุ่นนี้จึงแสดงซับทับพื้นที่เล่นได้ และ OCR จากภาพหน้าจอที่คุณเลือกได้ แต่ยังไม่ใช่การตรวจจับและแปลซับสดอัตโนมัติทุกเว็บ</p><p>การ OCR และแปลต้องใช้อินเทอร์เน็ต และการแปลใช้บริการภายนอก</p></section>
+</main><footer>Live Subtitle · Prototype</footer>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js"></script><script src="app.js"></script>
+</body></html>
